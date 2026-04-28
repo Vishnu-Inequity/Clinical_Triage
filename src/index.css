@@ -16,10 +16,213 @@
   --shadow-subtle: 0 4px 20px rgba(0, 0, 0, 0.04);
 }
 
-body {
-  @apply font-sans bg-surface text-[#1a1c1c] overflow-hidden;
+/* ══════════════════════════════════════
+   CSS CUSTOM PROPERTIES FOR THEMING
+   ══════════════════════════════════════ */
+:root {
+  /* --- Base surfaces --- */
+  --th-bg: #ffffff;
+  --th-bg-page: #f9f9f8;
+  --th-bg-sidebar: #F5F5F4;
+  --th-bg-card: #ffffff;
+  --th-bg-card-hover: #FBFBFA;
+  --th-bg-input: #ffffff;
+  --th-bg-elevated: #ffffff;
+  --th-bg-chat: #FBFBFA;
+  --th-bg-ai-msg: #ffffff;
+  --th-bg-user-msg: #000000;
+  --th-bg-tag: #F5F5F4;
+  --th-bg-table-header: #FBFBFA;
+  --th-bg-overlay: rgba(255, 255, 255, 0.8);
+
+  /* --- Borders --- */
+  --th-border: #e2e2e2;
+  --th-border-subtle: #F0F0EF;
+  --th-border-input: #e5e7eb;
+
+  /* --- Text --- */
+  --th-text: #000000;
+  --th-text-primary: #1a1c1c;
+  --th-text-secondary: #6b7280;
+  --th-text-muted: #9ca3af;
+  --th-text-inverted: #ffffff;
+
+  /* --- Brand --- */
+  --th-accent: #000000;
+  --th-accent-hover: #1f2937;
+  --th-accent-text: #ffffff;
+
+  /* --- Scrollbar --- */
+  --th-scrollbar-thumb: #E5E5E3;
+  --th-scrollbar-hover: #d1d1cf;
+
+  /* --- Shadows --- */
+  --th-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.04);
+  --th-shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.08);
+
+  /* --- Misc --- */
+  --th-logo-bg: #000000;
+  --th-logo-text: #ffffff;
+  --th-header-bg: #ffffff;
+  --th-divider: #e5e7eb;
+  --th-badge-bg: #F0F0EF;
+  --th-skeleton: #f3f4f6;
+
+  /* --- Transition --- */
+  --th-transition: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* ══════════════════════════════════════
+   DARK MODE OVERRIDES
+   ══════════════════════════════════════ */
+.dark {
+  /* --- Base surfaces --- */
+  --th-bg: #0f1117;
+  --th-bg-page: #0a0b0f;
+  --th-bg-sidebar: #13151b;
+  --th-bg-card: #181a22;
+  --th-bg-card-hover: #1e2029;
+  --th-bg-input: #1a1c25;
+  --th-bg-elevated: #1e2029;
+  --th-bg-chat: #0f1117;
+  --th-bg-ai-msg: #1a1c25;
+  --th-bg-user-msg: #2563eb;
+  --th-bg-tag: #1e2029;
+  --th-bg-table-header: #13151b;
+  --th-bg-overlay: rgba(15, 17, 23, 0.85);
+
+  /* --- Borders --- */
+  --th-border: #2a2d38;
+  --th-border-subtle: #232530;
+  --th-border-input: #2a2d38;
+
+  /* --- Text --- */
+  --th-text: #f0f1f5;
+  --th-text-primary: #e4e5eb;
+  --th-text-secondary: #8b8fa4;
+  --th-text-muted: #5c6075;
+  --th-text-inverted: #0f1117;
+
+  /* --- Brand --- */
+  --th-accent: #3b82f6;
+  --th-accent-hover: #2563eb;
+  --th-accent-text: #ffffff;
+
+  /* --- Scrollbar --- */
+  --th-scrollbar-thumb: #2a2d38;
+  --th-scrollbar-hover: #3a3d4a;
+
+  /* --- Shadows --- */
+  --th-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
+  --th-shadow-elevated: 0 8px 30px rgba(0, 0, 0, 0.5);
+
+  /* --- Misc --- */
+  --th-logo-bg: #3b82f6;
+  --th-logo-text: #ffffff;
+  --th-header-bg: #13151b;
+  --th-divider: #2a2d38;
+  --th-badge-bg: #232530;
+  --th-skeleton: #1e2029;
+}
+
+/* ══════════════════════════════════════
+   DARK MODE — AUTO-REMAP HARDCODED COLORS
+   Overrides common Tailwind utility classes
+   so every view responds to the theme toggle.
+   ══════════════════════════════════════ */
+.dark .bg-white          { background-color: var(--th-bg-card) !important; }
+.dark .bg-black          { background-color: var(--th-accent) !important; }
+.dark .bg-gray-50        { background-color: var(--th-bg-sidebar) !important; }
+.dark .bg-\[\#F5F5F4\]  { background-color: var(--th-bg-sidebar) !important; }
+.dark .bg-\[\#F0F0EF\]  { background-color: var(--th-badge-bg) !important; }
+.dark .bg-\[\#FBFBFA\]  { background-color: var(--th-bg-chat) !important; }
+.dark .bg-\[\#E2E2E2\]  { background-color: var(--th-badge-bg) !important; }
+
+.dark .text-black        { color: var(--th-text) !important; }
+.dark .text-gray-900     { color: var(--th-text) !important; }
+.dark .text-gray-800     { color: var(--th-text-primary) !important; }
+.dark .text-gray-700     { color: var(--th-text-primary) !important; }
+.dark .text-gray-600     { color: var(--th-text-secondary) !important; }
+.dark .text-gray-500     { color: var(--th-text-secondary) !important; }
+.dark .text-gray-400     { color: var(--th-text-muted) !important; }
+.dark .text-gray-300     { color: var(--th-text-muted) !important; }
+
+.dark .border-gray-100   { border-color: var(--th-border-subtle) !important; }
+.dark .border-gray-200   { border-color: var(--th-border) !important; }
+.dark .border-\[\#F0F0EF\] { border-color: var(--th-border) !important; }
+.dark .border-\[\#E5E5E3\] { border-color: var(--th-border) !important; }
+
+.dark .bg-surface-container-low      { background-color: var(--th-bg-sidebar) !important; }
+.dark .bg-surface-container          { background-color: var(--th-bg-card) !important; }
+.dark .bg-surface-container-highest  { background-color: var(--th-badge-bg) !important; }
+.dark .border-surface-container-highest { border-color: var(--th-border) !important; }
+.dark .border-surface-container      { border-color: var(--th-border-subtle) !important; }
+
+/* Dark-mode alert/message boxes */
+.dark .bg-red-50    { background-color: rgba(239,68,68,0.12) !important; }
+.dark .border-red-100, .dark .border-red-200 { border-color: rgba(239,68,68,0.25) !important; }
+.dark .text-red-700  { color: #fca5a5 !important; }
+.dark .text-red-900  { color: #fecaca !important; }
+.dark .text-red-950  { color: #fecaca !important; }
+.dark .bg-emerald-50 { background-color: rgba(16,185,129,0.12) !important; }
+.dark .border-emerald-200 { border-color: rgba(16,185,129,0.25) !important; }
+.dark .text-emerald-700 { color: #6ee7b7 !important; }
+.dark .bg-blue-50    { background-color: rgba(59,130,246,0.12) !important; }
+.dark .text-blue-700 { color: #93c5fd !important; }
+.dark .bg-amber-50   { background-color: rgba(245,158,11,0.12) !important; }
+.dark .text-amber-700 { color: #fcd34d !important; }
+.dark .bg-green-50   { background-color: rgba(16,185,129,0.12) !important; }
+.dark .text-green-700 { color: #6ee7b7 !important; }
+.dark .bg-purple-50  { background-color: rgba(139,92,246,0.12) !important; }
+.dark .text-purple-600 { color: #c4b5fd !important; }
+
+/* Dark shadow overrides */
+.dark .shadow-sm     { box-shadow: 0 1px 4px rgba(0,0,0,0.3) !important; }
+.dark .shadow-black\/5 { --tw-shadow-color: rgba(0,0,0,0.25) !important; }
+
+/* Placeholder text in dark */
+.dark input::placeholder,
+.dark textarea::placeholder {
+  color: var(--th-text-muted) !important;
+}
+
+/* Focus rings */
+.dark .focus\:ring-black\/10:focus { --tw-ring-color: rgba(255,255,255,0.1) !important; }
+
+/* Hover states for interactive elements */
+.dark .hover\:bg-white:hover       { background-color: var(--th-bg-elevated) !important; }
+.dark .hover\:bg-\[\#FBFBFA\]:hover { background-color: var(--th-bg-card-hover) !important; }
+.dark .hover\:bg-surface-container-low:hover { background-color: var(--th-bg-card-hover) !important; }
+.dark .hover\:bg-gray-50:hover     { background-color: var(--th-bg-sidebar) !important; }
+.dark .hover\:bg-gray-800:hover    { background-color: var(--th-accent-hover) !important; }
+.dark .hover\:text-black:hover     { color: var(--th-text) !important; }
+.dark .hover\:shadow-xl:hover      { box-shadow: 0 8px 30px rgba(0,0,0,0.4) !important; }
+.dark .hover\:shadow-md:hover      { box-shadow: 0 4px 12px rgba(0,0,0,0.3) !important; }
+.dark .hover\:bg-surface-container-highest:hover { background-color: var(--th-badge-bg) !important; }
+
+/* ══════════════════════════════════════
+   GLOBAL ELEMENT STYLES
+   ══════════════════════════════════════ */
+body {
+  @apply font-sans overflow-hidden;
+  background-color: var(--th-bg-page);
+  color: var(--th-text-primary);
+  transition: background-color var(--th-transition), color var(--th-transition);
+}
+
+/* Smooth transitions on theme change for key elements */
+*, *::before, *::after {
+  transition-property: background-color, border-color, box-shadow, color;
+  transition-duration: 0s;
+}
+.theme-transitioning *, .theme-transitioning *::before, .theme-transitioning *::after {
+  transition-duration: 0.35s !important;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+/* ══════════════════════════════════════
+   CUSTOM SCROLLBAR
+   ══════════════════════════════════════ */
 .custom-scrollbar::-webkit-scrollbar {
   width: 4px;
 }
@@ -29,10 +232,103 @@ body {
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: #E5E5E3;
+  background: var(--th-scrollbar-thumb);
   border-radius: 10px;
 }
 
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #d1d1cf;
+  background: var(--th-scrollbar-hover);
 }
+
+/* ══════════════════════════════════════
+   THEME TOGGLE SWITCH STYLES
+   ══════════════════════════════════════ */
+.theme-toggle-btn {
+  position: relative;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 0;
+  outline: none;
+}
+.theme-toggle-btn:focus-visible {
+  outline: 2px solid var(--th-accent);
+  outline-offset: 2px;
+  border-radius: 50px;
+}
+
+.theme-toggle-track {
+  position: relative;
+  width: 56px;
+  height: 28px;
+  border-radius: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 6px;
+  border: 1px solid var(--th-border);
+  box-shadow: inset 0 1px 3px rgba(0,0,0,0.1);
+}
+
+.theme-toggle-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1;
+}
+
+.theme-toggle-sun {
+  color: #f59e0b;
+}
+.theme-toggle-moon {
+  color: #a5b4fc;
+}
+
+.theme-toggle-knob {
+  position: absolute;
+  left: 2px;
+  top: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--th-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.15), 0 2px 8px rgba(0,0,0,0.1);
+  z-index: 2;
+}
+
+/* ══════════════════════════════════════
+   THEMED UTILITY CLASSES
+   (used in JSX for theme-aware colors)
+   ══════════════════════════════════════ */
+.th-bg           { background-color: var(--th-bg); }
+.th-bg-page      { background-color: var(--th-bg-page); }
+.th-bg-sidebar   { background-color: var(--th-bg-sidebar); }
+.th-bg-card      { background-color: var(--th-bg-card); }
+.th-bg-card-hover:hover { background-color: var(--th-bg-card-hover); }
+.th-bg-input     { background-color: var(--th-bg-input); }
+.th-bg-elevated  { background-color: var(--th-bg-elevated); }
+.th-bg-chat      { background-color: var(--th-bg-chat); }
+.th-bg-tag       { background-color: var(--th-bg-tag); }
+.th-bg-table-hdr { background-color: var(--th-bg-table-header); }
+.th-bg-overlay   { background-color: var(--th-bg-overlay); }
+
+.th-border       { border-color: var(--th-border); }
+.th-border-subtle{ border-color: var(--th-border-subtle); }
+.th-border-input { border-color: var(--th-border-input); }
+
+.th-text         { color: var(--th-text); }
+.th-text-primary { color: var(--th-text-primary); }
+.th-text-secondary { color: var(--th-text-secondary); }
+.th-text-muted   { color: var(--th-text-muted); }
+
+.th-accent-bg    { background-color: var(--th-accent); }
+.th-accent-text  { color: var(--th-accent-text); }
+.th-accent-bg:hover { background-color: var(--th-accent-hover); }
+
+.th-header       { background-color: var(--th-header-bg); }
+.th-shadow-card  { box-shadow: var(--th-shadow-card); }
+.th-divider      { border-color: var(--th-divider); }
+.th-badge        { background-color: var(--th-badge-bg); }

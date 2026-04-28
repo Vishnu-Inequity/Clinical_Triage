@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import ThemeToggle from './ThemeToggle.jsx';
+import LoginPage from './LoginPage.jsx';
 import { 
   LayoutDashboard, 
   Bot, 
@@ -52,11 +54,19 @@ import { motion, AnimatePresence } from 'motion/react';
 const SidebarItem = ({ icon: Icon, label, active = false, onClick }) => (
   <button 
     onClick={onClick}
+    style={active ? {
+      backgroundColor: 'var(--th-border)',
+      color: 'var(--th-text)',
+      borderLeft: '2px solid var(--th-accent)',
+      fontWeight: 700
+    } : {
+      color: 'var(--th-text-secondary)'
+    }}
     className={`w-full flex items-center gap-3 px-4 py-2.5 rounded-lg transition-all duration-200 text-left ${
-      active 
-        ? 'bg-surface-container-highest text-primary font-bold border-l-2 border-primary' 
-        : 'text-gray-500 hover:bg-surface-container-low opacity-100 hover:opacity-80'
+      active ? '' : 'hover:opacity-80'
     }`}
+    onMouseEnter={e => { if (!active) e.currentTarget.style.backgroundColor = 'var(--th-border-subtle)'; }}
+    onMouseLeave={e => { if (!active) e.currentTarget.style.backgroundColor = ''; }}
   >
     <Icon size={20} />
     <span className="text-[13px]">{label}</span>
@@ -64,52 +74,63 @@ const SidebarItem = ({ icon: Icon, label, active = false, onClick }) => (
 );
 
 const ModuleCard = ({ icon: Icon, title, description, colorClass = "bg-secondary-container" }) => (
-  <div className="bg-surface-container-lowest border border-surface-container-highest rounded-xl p-5 hover:shadow-subtle transition-all cursor-pointer group">
+  <div className="rounded-xl p-5 transition-all cursor-pointer group" style={{ backgroundColor: 'var(--th-bg-card)', border: '1px solid var(--th-border)', boxShadow: 'var(--th-shadow-card)' }}
+    onMouseEnter={e => e.currentTarget.style.boxShadow = 'var(--th-shadow-elevated)'}
+    onMouseLeave={e => e.currentTarget.style.boxShadow = 'var(--th-shadow-card)'}
+  >
     <div className={`w-10 h-10 rounded-full ${colorClass} flex items-center justify-center mb-4 transition-transform group-hover:scale-110`}>
-      <Icon size={20} className="text-gray-700" />
+      <Icon size={20} style={{ color: 'var(--th-text-secondary)' }} />
     </div>
-    <h3 className="font-semibold text-[15px] mb-2">{title}</h3>
-    <p className="text-[13px] text-gray-500 leading-relaxed">{description}</p>
+    <h3 className="font-semibold text-[15px] mb-2" style={{ color: 'var(--th-text)' }}>{title}</h3>
+    <p className="text-[13px] leading-relaxed" style={{ color: 'var(--th-text-secondary)' }}>{description}</p>
   </div>
 );
 
 const VisitRow = ({ concern, domain, date, status }) => (
-  <tr className="border-b border-surface-container-highest hover:bg-surface-container-lowest transition-colors">
-    <td className="py-4 px-4 text-sm font-medium">{concern}</td>
-    <td className="py-4 px-4 text-sm text-gray-500">{domain}</td>
-    <td className="py-4 px-4 text-sm text-gray-500">{date}</td>
+  <tr className="transition-colors" style={{ borderBottom: '1px solid var(--th-border)' }}
+    onMouseEnter={e => e.currentTarget.style.backgroundColor = 'var(--th-bg-card-hover)'}
+    onMouseLeave={e => e.currentTarget.style.backgroundColor = ''}
+  >
+    <td className="py-4 px-4 text-sm font-medium" style={{ color: 'var(--th-text)' }}>{concern}</td>
+    <td className="py-4 px-4 text-sm" style={{ color: 'var(--th-text-secondary)' }}>{domain}</td>
+    <td className="py-4 px-4 text-sm" style={{ color: 'var(--th-text-secondary)' }}>{date}</td>
     <td className="py-4 px-4 text-sm">
-      <span className="px-2 py-1 rounded-full bg-surface-container-high text-gray-600 text-[11px] font-medium uppercase tracking-wider">
+      <span className="px-2 py-1 rounded-full text-[11px] font-medium uppercase tracking-wider" style={{ backgroundColor: 'var(--th-badge-bg)', color: 'var(--th-text-secondary)' }}>
         {status}
       </span>
     </td>
   </tr>
 );
 
-const DashboardView = () => (
+const DashboardView = ({ user }) => {  
+  const firstName = user?.fullName?.split(' ')[0] || 'there';
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+  return (
   <div className="flex-1 flex flex-col lg:flex-row gap-8 h-full min-h-0 w-full overflow-hidden p-6 lg:p-10">
     <div className="flex-1 flex flex-col gap-8 min-w-0 h-full overflow-y-auto pr-4 custom-scrollbar min-h-0 pb-10">
       {/* Header */}
       <div className="shrink-0">
-        <h1 className="text-3xl font-bold tracking-tight mb-1 text-black">Good morning, Ananya</h1>
-        <p className="text-lg text-gray-500">Here is your health summary for today.</p>
+        <h1 className="text-3xl font-bold tracking-tight mb-1" style={{ color: 'var(--th-text)' }}>{greeting}, {firstName}</h1>
+        <p className="text-lg" style={{ color: 'var(--th-text-secondary)' }}>Here is your health summary for today.</p>
       </div>
 
       {/* Quick Assessment */}
-      <section className="bg-white border border-surface-container-highest rounded-xl p-6 shadow-subtle shrink-0">
+      <section className="rounded-xl p-6 shrink-0" style={{ backgroundColor: 'var(--th-bg-card)', border: '1px solid var(--th-border)', boxShadow: 'var(--th-shadow-card)' }}>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-4">
-          <h2 className="text-[18px] font-semibold flex items-center gap-3">
-            <BrainCircuit className="text-primary" size={20} />
+          <h2 className="text-[18px] font-semibold flex items-center gap-3" style={{ color: 'var(--th-text)' }}>
+            <BrainCircuit style={{ color: 'var(--th-accent)' }} size={20} />
             How are you feeling today?
           </h2>
-          <button className="bg-black text-white px-4 py-2 rounded text-[13px] font-medium hover:bg-gray-800 transition-colors flex items-center gap-2 w-fit">
+          <button className="px-4 py-2 rounded text-[13px] font-medium transition-colors flex items-center gap-2 w-fit" style={{ backgroundColor: 'var(--th-accent)', color: 'var(--th-accent-text)' }}>
             <FileText size={16} />
             Get Assessment
           </button>
         </div>
         <textarea 
           placeholder="Describe any symptoms, pain, or general well-being..."
-          className="w-full min-h-[100px] p-4 bg-surface-container-low border border-transparent rounded-lg text-sm focus:ring-1 focus:ring-black outline-none transition-all resize-none"
+          className="w-full min-h-[100px] p-4 rounded-lg text-sm outline-none transition-all resize-none"
+          style={{ backgroundColor: 'var(--th-bg-input)', border: '1px solid var(--th-border-input)', color: 'var(--th-text)' }}
         />
       </section>
 
@@ -142,17 +163,17 @@ const DashboardView = () => (
       </div>
 
       {/* Activity Table */}
-      <section className="border border-surface-container-highest rounded-xl overflow-hidden bg-white mb-4 shrink-0">
-        <div className="px-6 py-4 border-b border-surface-container-highest flex justify-between items-center bg-surface-container-low">
-          <h2 className="text-[16px] font-semibold">My Recent Visits</h2>
-          <button className="text-[13px] text-primary hover:underline font-medium flex items-center">
+      <section className="rounded-xl overflow-hidden mb-4 shrink-0" style={{ border: '1px solid var(--th-border)', backgroundColor: 'var(--th-bg-card)' }}>
+        <div className="px-6 py-4 flex justify-between items-center" style={{ borderBottom: '1px solid var(--th-border)', backgroundColor: 'var(--th-bg-sidebar)' }}>
+          <h2 className="text-[16px] font-semibold" style={{ color: 'var(--th-text)' }}>My Recent Visits</h2>
+          <button className="text-[13px] font-medium flex items-center" style={{ color: 'var(--th-accent)' }}>
             View All <ChevronRight size={14} />
           </button>
         </div>
         <div className="overflow-x-auto">
           <table className="w-full text-left">
-            <thead className="bg-white border-b border-surface-container-highest">
-              <tr className="text-[11px] uppercase tracking-wider text-gray-400 font-semibold">
+            <thead style={{ backgroundColor: 'var(--th-bg-table-header)', borderBottom: '1px solid var(--th-border)' }}>
+              <tr className="text-[11px] uppercase tracking-wider font-semibold" style={{ color: 'var(--th-text-muted)' }}>
                 <th className="py-3 px-4">Concern</th>
                 <th className="py-3 px-4">Domain</th>
                 <th className="py-3 px-4">Date</th>
@@ -187,7 +208,7 @@ const DashboardView = () => (
     {/* Right Sidebar Area */}
     <aside className="w-full lg:w-[320px] flex flex-col gap-6 shrink-0 h-full overflow-y-auto pr-2 custom-scrollbar pb-10 min-h-0">
       {/* Doctor Info */}
-      <div className="bg-white border border-surface-container-highest rounded-xl p-6 flex flex-col items-center text-center shadow-subtle shrink-0">
+      <div className="rounded-xl p-6 flex flex-col items-center text-center shrink-0" style={{ backgroundColor: 'var(--th-bg-card)', border: '1px solid var(--th-border)', boxShadow: 'var(--th-shadow-card)' }}>
         <img 
           src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ9kjLCvBorMTO3Br8e_OsmXBc0UfLE-CERH1FEqOwIuM0_VtD8h2i0wQiDO88QR2vdduyqG-I4Iv6v8F7wOUyJI4aIFCuFak6OivdGidEaP71NZk32kfaK3qA5It65HeVYxs5_w1wapMsrmoEv0kXOOUGVSmPwAWeDmjkrFid6LZBS05-gCGJWY5eX4deXuVkTaOYAM4tsQTIUts-flWn6piVt0dRy75m17m_E9TOOunFe6ZN6plt4AEeP4DDMfnb_9Uu2p8x3jgr" 
           alt="Doctor" 
@@ -195,35 +216,35 @@ const DashboardView = () => (
           referrerPolicy="no-referrer"
         />
         <div className="mb-6">
-          <h3 className="text-lg font-bold">Dr. Rohit Sharma</h3>
-          <p className="text-sm text-gray-500">General Physician</p>
+          <h3 className="text-lg font-bold" style={{ color: 'var(--th-text)' }}>Dr. Rohit Sharma</h3>
+          <p className="text-sm" style={{ color: 'var(--th-text-secondary)' }}>General Physician</p>
         </div>
-        <button className="w-full py-2.5 bg-black text-white text-[13px] font-semibold rounded hover:bg-gray-800 transition-colors mb-6">
+        <button className="w-full py-2.5 text-[13px] font-semibold rounded transition-colors mb-6" style={{ backgroundColor: 'var(--th-accent)', color: 'var(--th-accent-text)' }}>
           Book Appointment
         </button>
         
-        <div className="w-full pt-6 border-t border-surface-container-highest text-left">
-          <p className="text-[10px] font-bold text-gray-400 uppercase tracking-widest mb-2">Next Appointment</p>
+        <div className="w-full pt-6 border-t text-left" style={{ borderColor: 'var(--th-border)' }}>
+          <p className="text-[10px] font-bold uppercase tracking-widest mb-2" style={{ color: 'var(--th-text-muted)' }}>Next Appointment</p>
           <div className="flex items-center gap-3">
-            <Calendar size={18} className="text-black" />
-            <span className="text-sm font-medium">Oct 24, 2023 at 10:00 AM</span>
+            <Calendar size={18} style={{ color: 'var(--th-text)' }} />
+            <span className="text-sm font-medium" style={{ color: 'var(--th-text)' }}>Oct 24, 2023 at 10:00 AM</span>
           </div>
         </div>
       </div>
 
       {/* Environmental Data */}
-      <div className="bg-white border border-surface-container-highest rounded-xl p-6 shadow-subtle">
-        <h3 className="text-sm font-bold mb-4">Your Environment Today</h3>
+      <div className="rounded-xl p-6" style={{ backgroundColor: 'var(--th-bg-card)', border: '1px solid var(--th-border)', boxShadow: 'var(--th-shadow-card)' }}>
+        <h3 className="text-sm font-bold mb-4" style={{ color: 'var(--th-text)' }}>Your Environment Today</h3>
         <div className="grid grid-cols-2 gap-3">
-          <div className="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1">
-            <Thermometer size={16} className="text-gray-500" />
-            <span className="text-lg font-bold">24°C</span>
-            <span className="text-[10px] text-gray-400 uppercase font-bold">Temp</span>
+          <div className="p-3 rounded-lg flex flex-col gap-1" style={{ backgroundColor: 'var(--th-bg-sidebar)' }}>
+            <Thermometer size={16} style={{ color: 'var(--th-text-muted)' }} />
+            <span className="text-lg font-bold" style={{ color: 'var(--th-text)' }}>24°C</span>
+            <span className="text-[10px] uppercase font-bold" style={{ color: 'var(--th-text-muted)' }}>Temp</span>
           </div>
-          <div className="bg-surface-container-low p-3 rounded-lg flex flex-col gap-1">
-            <Sun size={16} className="text-gray-500" />
-            <span className="text-lg font-bold">Clear</span>
-            <span className="text-[10px] text-gray-400 uppercase font-bold">Weather</span>
+          <div className="p-3 rounded-lg flex flex-col gap-1" style={{ backgroundColor: 'var(--th-bg-sidebar)' }}>
+            <Sun size={16} style={{ color: 'var(--th-text-muted)' }} />
+            <span className="text-lg font-bold" style={{ color: 'var(--th-text)' }}>Clear</span>
+            <span className="text-[10px] uppercase font-bold" style={{ color: 'var(--th-text-muted)' }}>Weather</span>
           </div>
           <div className="col-span-2 bg-red-50 border border-red-100 p-3 rounded-lg">
             <div className="flex items-center justify-between mb-2">
@@ -235,18 +256,19 @@ const DashboardView = () => (
             </div>
             <p className="text-[11px] text-red-900 leading-snug">Poor air quality. Consider wearing a mask outdoors.</p>
           </div>
-          <div className="col-span-2 bg-surface-container-low p-3 rounded-lg flex items-center justify-between">
+          <div className="col-span-2 p-3 rounded-lg flex items-center justify-between" style={{ backgroundColor: 'var(--th-bg-sidebar)' }}>
             <div className="flex items-center gap-2">
-              <Droplets size={16} className="text-gray-500" />
-              <span className="text-sm font-bold">65%</span>
+              <Droplets size={16} style={{ color: 'var(--th-text-secondary)' }} />
+              <span className="text-sm font-bold" style={{ color: 'var(--th-text)' }}>65%</span>
             </div>
-            <span className="text-[10px] text-gray-400 uppercase font-bold px-2">Humidity</span>
+            <span className="text-[10px] uppercase font-bold px-2" style={{ color: 'var(--th-text-muted)' }}>Humidity</span>
           </div>
         </div>
       </div>
     </aside>
   </div>
-);
+  );
+};
 
 const MyConditionsView = () => (
   <div className="flex-1 flex flex-col h-full min-h-0 w-full overflow-hidden p-6 lg:p-10">
@@ -494,7 +516,7 @@ const TalkToAIView = () => {
   const [messages] = useState([
     { 
       type: 'ai', 
-      content: "Hello. I'm your Zenith Health companion. How can I assist you with your health or medical records today?" 
+      content: "Hello. I'm your MedSys AI companion. How can I assist you with your health or medical records today?" 
     },
     { 
       type: 'user', 
@@ -509,7 +531,7 @@ const TalkToAIView = () => {
   ]);
 
   return (
-    <div className="flex-1 flex flex-col relative h-full min-h-0 bg-[#FBFBFA] p-6 lg:p-10">
+    <div className="flex-1 flex flex-col relative h-full min-h-0 p-6 lg:p-10" style={{ backgroundColor: 'var(--th-bg-chat)' }}>
       <div className="flex-1 overflow-y-auto px-6 lg:px-20 pb-40 pt-8 flex flex-col items-center custom-scrollbar">
         <div className="w-full max-w-3xl flex flex-col gap-8">
           <div className="text-center">
@@ -525,7 +547,7 @@ const TalkToAIView = () => {
               className={`flex gap-4 ${msg.type === 'user' ? 'justify-end' : 'justify-start'}`}
             >
               {msg.type === 'ai' && (
-                <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center shrink-0">
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: 'var(--th-accent)' }}>
                   <Bot size={18} className="text-white" />
                 </div>
               )}
@@ -533,15 +555,19 @@ const TalkToAIView = () => {
               <div className={`
                 max-w-[85%] p-6 rounded-2xl text-[15px] leading-relaxed relative
                 ${msg.type === 'ai' 
-                  ? 'bg-white border border-[#E5E5E3] rounded-tl-none text-black shadow-sm' 
-                  : 'bg-black text-white rounded-tr-none shadow-xl shadow-black/10'}
-              `}>
-                <p className={msg.type === 'ai' ? 'text-gray-800' : 'text-white'}>{msg.content}</p>
-                {msg.subContent && <p className="mt-4 text-gray-800">{msg.subContent}</p>}
+                  ? 'rounded-tl-none shadow-sm' 
+                  : 'rounded-tr-none shadow-xl'}
+              `}
+              style={msg.type === 'ai' 
+                ? { backgroundColor: 'var(--th-bg-ai-msg)', border: '1px solid var(--th-border)', color: 'var(--th-text)' }
+                : { backgroundColor: 'var(--th-bg-user-msg)', color: 'var(--th-text-inverted)' }
+              }>
+                <p style={{ color: msg.type === 'ai' ? 'var(--th-text-primary)' : 'var(--th-text-inverted)' }}>{msg.content}</p>
+                {msg.subContent && <p className="mt-4" style={{ color: msg.type === 'ai' ? 'var(--th-text-primary)' : 'var(--th-text-inverted)' }}>{msg.subContent}</p>}
                 
                 {msg.attachment && (
-                  <div className="mt-6 p-4 bg-surface-container-low border border-surface-container-highest rounded-xl flex items-center gap-4 cursor-pointer hover:bg-white hover:shadow-md transition-all w-fit group/attach">
-                    <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm group-hover/attach:scale-105 transition-transform">
+                  <div className="mt-6 p-4 rounded-xl flex items-center gap-4 cursor-pointer transition-all w-fit group/attach" style={{ backgroundColor: 'var(--th-bg-sidebar)', border: '1px solid var(--th-border)' }}>
+                    <div className="w-10 h-10 rounded-lg flex items-center justify-center shadow-sm group-hover/attach:scale-105 transition-transform" style={{ backgroundColor: 'var(--th-bg-card)' }}>
                       <FileText size={20} className="text-primary" />
                     </div>
                     <div>
@@ -567,36 +593,37 @@ const TalkToAIView = () => {
       </div>
 
       {/* Fixed Bottom Input Area */}
-      <div className="absolute bottom-0 left-0 w-full bg-gradient-to-t from-[#FBFBFA] via-[#FBFBFA] to-transparent pt-12 pb-8 px-6 lg:px-20 flex flex-col items-center">
+      <div className="absolute bottom-0 left-0 w-full pt-12 pb-8 px-6 lg:px-20 flex flex-col items-center" style={{ background: `linear-gradient(to top, var(--th-bg-chat), var(--th-bg-chat), transparent)` }}>
         <div className="w-full max-w-3xl">
           <div className="flex flex-wrap gap-2 mb-4">
             {["What are common symptoms of fatigue?", "How can I improve my sleep?"].map((q, i) => (
-              <button key={i} className="bg-white/60 backdrop-blur-md hover:bg-white border border-gray-200 transition-all px-4 py-2 rounded-full text-[12px] font-semibold text-gray-700 shadow-sm active:scale-95">
+              <button key={i} className="backdrop-blur-md transition-all px-4 py-2 rounded-full text-[12px] font-semibold shadow-sm active:scale-95" style={{ backgroundColor: 'var(--th-bg-card)', border: '1px solid var(--th-border)', color: 'var(--th-text-secondary)' }}>
                 {q}
               </button>
             ))}
           </div>
 
-          <div className="relative bg-white/80 backdrop-blur-xl border border-[#E5E5E3] rounded-3xl shadow-2xl shadow-black/5 p-2 flex items-end transition-all focus-within:ring-4 focus-within:ring-black/5 focus-within:border-black/10">
+          <div className="relative backdrop-blur-xl rounded-3xl shadow-2xl p-2 flex items-end transition-all" style={{ backgroundColor: 'var(--th-bg-overlay)', border: '1px solid var(--th-border)' }}>
             <button className="p-3.5 text-gray-400 hover:text-black transition-colors rounded-2xl hover:bg-gray-50">
               <Upload size={22} />
             </button>
             <textarea 
-              placeholder="Message Zenith AI..."
-              className="w-full bg-transparent border-none focus:ring-0 text-[15px] p-3 min-h-[52px] max-h-48 resize-none font-medium placeholder-gray-300"
+              placeholder="Message MedSys AI..."
+              className="w-full bg-transparent border-none focus:ring-0 text-[15px] p-3 min-h-[52px] max-h-48 resize-none font-medium"
+              style={{ color: 'var(--th-text)' }}
               rows={1}
             />
             <div className="flex items-center gap-1 pb-1.5 pr-1.5">
               <button className="p-3 text-gray-400 hover:text-black transition-colors rounded-2xl hover:bg-gray-50">
                 <Sun size={22} />
               </button>
-              <button className="w-12 h-12 bg-black text-white rounded-2xl flex items-center justify-center hover:bg-primary/90 transition-all active:scale-90 shadow-xl shadow-black/20">
+              <button className="w-12 h-12 text-white rounded-2xl flex items-center justify-center transition-all active:scale-90 shadow-xl" style={{ backgroundColor: 'var(--th-accent)' }}>
                 <ChevronRight size={26} className="-rotate-90" />
               </button>
             </div>
           </div>
           <p className="text-[10px] text-gray-400 text-center mt-4 tracking-wide font-medium">
-            Zenith AI can make mistakes. Consider verifying medical information.
+            MedSys AI can make mistakes. Consider verifying medical information.
           </p>
         </div>
       </div>
@@ -758,7 +785,7 @@ const HealthLibraryView = () => (
         {/* Page Header */}
         <div className="mb-10">
           <h2 className="text-3xl font-bold tracking-tight mb-2 text-black">Health Library</h2>
-          <p className="text-lg text-gray-500 max-w-2xl">Explore curated resources for your wellness journey, vetted by the Zenith clinical team.</p>
+          <p className="text-lg text-gray-500 max-w-2xl">Explore curated resources for your wellness journey, vetted by the MedSys clinical team.</p>
         </div>
 
         {/* Bento Layout Wrapper */}
@@ -914,51 +941,67 @@ const HealthLibraryView = () => (
 );
 
 export default function App() {
+  const [user, setUser] = useState(() => {
+    const saved = localStorage.getItem('medsys_user');
+    return saved ? JSON.parse(saved) : null;
+  });
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
-  const [currentView, setCurrentView] = useState('dashboard'); // 'dashboard' | 'ai' | 'history' | 'conditions'
+  const [currentView, setCurrentView] = useState('dashboard');
+
+  const handleLogin = (userData) => {
+    setUser(userData);
+    if (userData) localStorage.setItem('medsys_user', JSON.stringify(userData));
+  };
+
+  const handleLogout = () => {
+    setUser(null);
+    localStorage.removeItem('medsys_user');
+    setCurrentView('dashboard');
+  };
+
+  if (!user) {
+    return <LoginPage onLogin={handleLogin} />;
+  }
 
   const toggleSidebar = () => setIsSidebarOpen(!isSidebarOpen);
 
   return (
-    <div className="h-screen flex flex-col bg-surface font-sans overflow-hidden">
+    <div className="h-screen flex flex-col font-sans overflow-hidden" style={{ backgroundColor: 'var(--th-bg-page)', color: 'var(--th-text-primary)', transition: 'background-color 0.35s ease, color 0.35s ease' }}>
       {/* Header */}
-      <header className="h-[64px] border-b border-surface-container-highest bg-white flex items-center justify-between px-6 sticky top-0 z-50">
+      <header className="h-[64px] border-b flex items-center justify-between px-6 sticky top-0 z-50" style={{ backgroundColor: 'var(--th-header-bg)', borderColor: 'var(--th-border)', transition: 'background-color 0.35s ease, border-color 0.35s ease' }}>
         <div className="flex items-center gap-4">
-          <button onClick={toggleSidebar} className="md:hidden p-2 hover:bg-surface-container-low rounded-full">
+          <button onClick={toggleSidebar} className="md:hidden p-2 rounded-full" style={{ color: 'var(--th-text-secondary)' }}>
             {isSidebarOpen ? <X size={20} /> : <Menu size={20} />}
           </button>
           
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 rounded-full bg-black flex items-center justify-center text-white font-bold text-sm">Z</div>
+            <div className="w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm" style={{ backgroundColor: 'var(--th-logo-bg)', color: 'var(--th-logo-text)' }}>M</div>
             <div className="hidden sm:block">
-              <h1 className="text-base font-bold leading-tight">Zenith Health</h1>
-              <span className="text-[10px] text-gray-400 uppercase tracking-widest font-bold">Premium Care</span>
+              <h1 className="text-base font-bold leading-tight" style={{ color: 'var(--th-text)' }}>MedSys AI</h1>
+              <span className="text-[10px] uppercase tracking-widest font-bold" style={{ color: 'var(--th-text-muted)' }}>Clinical Triage</span>
             </div>
           </div>
         </div>
 
         <div className="flex items-center gap-4">
-          <button className="p-2 hover:bg-surface-container-low rounded-full text-gray-500">
+          {/* 🌙☀️ Theme Toggle */}
+          <ThemeToggle />
+
+          <button className="p-2 rounded-full" style={{ color: 'var(--th-text-secondary)' }}>
             <Bell size={20} />
           </button>
           <div className="flex items-center gap-3 ml-2 cursor-pointer">
-            <img 
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmIAl8wNtoENAQr6mnKbFhEUiQKIE64_vSe4pLk7WgbGJj6P0CZOtyqLONO_k1jTVJFO6bqrMnDe0oS0sytbxHhFdb9xiYvwt1aRFuO7MTJgVK0zA5ztD-l2eOYTIZTDzwHfG_NLwQsYXtwhMT0lBvRZOZXtjZc2Elf2EZKTW4N98DFg46iXBnnoW--cuOAxD9Ycw2TwdsLhZOo5ovdI-LPSe_0tOqmrIOwPZSY7T_nOymFkpNBOj9rdppAaNdkvSQ8Jh8DKhjkTj7" 
-              alt="Profile" 
-              className="w-8 h-8 rounded-full object-cover border border-surface-container-highest"
-              referrerPolicy="no-referrer"
-            />
-            <span className="text-[13px] font-medium hidden lg:block">Ananya Sharma</span>
+            <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-500 to-emerald-500 flex items-center justify-center text-white font-bold text-xs" style={{ border: '1px solid var(--th-border)' }}>
+              {user?.fullName?.split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2) || 'U'}
+            </div>
+            <span className="text-[13px] font-medium hidden lg:block" style={{ color: 'var(--th-text-secondary)' }}>{user?.fullName || 'User'}</span>
           </div>
         </div>
       </header>
 
       <div className="flex flex-1 relative h-[calc(100vh-64px)]">
         {/* Sidebar */}
-        <aside className={`
-          fixed md:sticky top-0 h-[calc(100vh-64px)] w-[260px] bg-[#F5F5F4] border-r border-surface-container-highest px-3 py-6 flex flex-col z-40 transition-transform duration-300
-          ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}
-        `}>
+        <aside className={`fixed md:sticky top-0 h-[calc(100vh-64px)] w-[260px] border-r px-3 py-6 flex flex-col z-40 transition-transform duration-300 ${isSidebarOpen ? 'translate-x-0' : '-translate-x-full md:translate-x-0'}`} style={{ backgroundColor: 'var(--th-bg-sidebar)', borderColor: 'var(--th-border)', transition: 'transform 0.3s ease, background-color 0.35s ease, border-color 0.35s ease' }}>
           <nav className="flex-1 space-y-1 overflow-y-auto">
             <SidebarItem 
               icon={LayoutDashboard} 
@@ -998,16 +1041,16 @@ export default function App() {
             />
           </nav>
 
-          <footer className="mt-auto pt-6 border-t border-gray-200/50">
+          <footer className="mt-auto pt-6 border-t" style={{ borderColor: 'var(--th-divider)' }}>
             <nav className="space-y-1">
               <SidebarItem icon={Settings} label="Settings" />
-              <SidebarItem icon={LogOut} label="Sign Out" />
+              <SidebarItem icon={LogOut} label="Sign Out" onClick={handleLogout} />
             </nav>
           </footer>
         </aside>
 
         {/* Main Content Area */}
-        <div className={`flex-1 flex flex-col h-full overflow-hidden min-h-0 ${currentView === 'ai' ? 'bg-[#FBFBFA]' : 'bg-white'}`}>
+        <div className="flex-1 flex flex-col h-full overflow-hidden min-h-0" style={{ backgroundColor: 'var(--th-bg-card)', transition: 'background-color 0.35s ease' }}>
            <AnimatePresence mode="wait">
             <motion.div
               key={currentView}
@@ -1017,7 +1060,7 @@ export default function App() {
               transition={{ duration: 0.3, ease: "easeOut" }}
               className={`flex-1 flex flex-col h-full overflow-hidden min-h-0`}
             >
-              {currentView === 'dashboard' ? <DashboardView /> : currentView === 'history' ? <MyHealthHistoryView /> : currentView === 'conditions' ? <MyConditionsView /> : currentView === 'reports' ? <MyReportsView /> : currentView === 'library' ? <HealthLibraryView /> : (
+              {currentView === 'dashboard' ? <DashboardView user={user} /> : currentView === 'history' ? <MyHealthHistoryView /> : currentView === 'conditions' ? <MyConditionsView /> : currentView === 'reports' ? <MyReportsView /> : currentView === 'library' ? <HealthLibraryView /> : (
                 <div className="flex-1 h-full min-h-0">
                   <TalkToAIView />
                 </div>
