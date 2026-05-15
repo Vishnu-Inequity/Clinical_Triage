@@ -210,13 +210,13 @@ const DashboardView = ({ user }) => {
       {/* Doctor Info */}
       <div className="rounded-xl p-6 flex flex-col items-center text-center shrink-0" style={{ backgroundColor: 'var(--th-bg-card)', border: '1px solid var(--th-border)', boxShadow: 'var(--th-shadow-card)' }}>
         <img 
-          src="https://lh3.googleusercontent.com/aida-public/AB6AXuAJ9kjLCvBorMTO3Br8e_OsmXBc0UfLE-CERH1FEqOwIuM0_VtD8h2i0wQiDO88QR2vdduyqG-I4Iv6v8F7wOUyJI4aIFCuFak6OivdGidEaP71NZk32kfaK3qA5It65HeVYxs5_w1wapMsrmoEv0kXOOUGVSmPwAWeDmjkrFid6LZBS05-gCGJWY5eX4deXuVkTaOYAM4tsQTIUts-flWn6piVt0dRy75m17m_E9TOOunFe6ZN6plt4AEeP4DDMfnb_9Uu2p8x3jgr" 
+          src="/images/doctor.jpg" 
           alt="Doctor" 
           className="w-24 h-24 rounded-full object-cover border-4 border-surface-container-highest mb-4"
-          referrerPolicy="no-referrer"
+          style={{ objectPosition: 'center 35%' }}
         />
         <div className="mb-6">
-          <h3 className="text-lg font-bold" style={{ color: 'var(--th-text)' }}>Dr. Rohit Sharma</h3>
+          <h3 className="text-lg font-bold" style={{ color: 'var(--th-text)' }}>Dr. Shyam P Joy</h3>
           <p className="text-sm" style={{ color: 'var(--th-text-secondary)' }}>General Physician</p>
         </div>
         <button className="w-full py-2.5 text-[13px] font-semibold rounded transition-colors mb-6" style={{ backgroundColor: 'var(--th-accent)', color: 'var(--th-accent-text)' }}>
